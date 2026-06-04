@@ -1,0 +1,37 @@
+// this is the file where we will handle all the asynchronous operations in our application. we are going to talk many times to our database so better to create a separate file for handling all the asynchronous it si like prps is js like (button){name, size, color} and we can use this prps in many places in our application. same as here we are creating a function that will handle all the asynchronous operations and we can use this function in many places in our application.
+
+const asyncHandler = (requestHandler) => {
+    (req, res, next) =>{
+        promise.resolve(requestHandler(req, res, next))
+        .catch((error) => next(error))
+        
+        // .catch((error) => {
+        //     // res.status(error.code || 500).json({
+        //     //     success: false,
+        //     //     message: error.message || "Internal Server Error"
+        //     // })
+        //     .catch(error) => next(error)}
+        // })
+    }
+}
+
+export default asyncHandler;
+
+// const asyncHandler = () => {}
+
+    // this is heigher order function that will take a function as an argument and return a new function that will handle the asynchronous operations and we can use this function in many places in our application.
+
+// const asyncHandler = (fn) => {} normal function
+// const asyncHandler = (fn) => {() =>{}}
+ // also you can remove the extra parentheses and write it like this const asyncHandler = (fn) => {} but we are using the extra parentheses to return a new function that will handle the asynchronous operations.
+
+//  const asyncHandler = (fn) => async (req, res, next) => {
+//     try{
+//         await fn(req, res, next);
+//     }catch(error){
+//         res.status(error.code || 500).json({
+//             success: false,
+//             message: error.message || "Internal Server Error"
+//         });
+//     }   
+//  }
