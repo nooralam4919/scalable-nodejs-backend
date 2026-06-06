@@ -18,7 +18,7 @@ import {v2 as cloudinary} from "cloudinary";
 
 const storage = multer.diskStorage({
     destination: function(req, file, cb){
-        cb(null, "./public/temp") // this will save the uploaded files in the uploads folder in the root directory of the project. you can change this to any directory you want.
+        cb(null, './public/temp') // this will save the uploaded files in the uploads folder in the root directory of the project. you can change this to any directory you want.
 
         //  1. req
         // The Express request object.

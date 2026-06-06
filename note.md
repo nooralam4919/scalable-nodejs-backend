@@ -9,6 +9,11 @@ Backend (Node/Express)
 Frontend (React/UI)
 
 
+(req) = data coming to the server.
+
+(res) = data going from the server back to the client.
+
+
 
 
 

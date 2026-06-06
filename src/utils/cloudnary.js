@@ -28,4 +28,4 @@ const uploadToCloudinary = async (localFilePath) => { // (localFilePath) is the 
     }
 }
 
-export {uploadToCloudinary}
+export default uploadToCloudinary

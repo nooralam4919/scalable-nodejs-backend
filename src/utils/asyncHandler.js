@@ -16,6 +16,27 @@ const asyncHandler = (requestHandler) => {
     //     .catch(error) => next(error)}
     // })
 
+/* steps to register user
+   1. get user detail from frontEnd
+      validation (is emptyName or Passowrd is empty)
+      check user is already login : by userName or email
+      check user file is like image and avator
+      if availble push to cloudnay and take it's refrence
+     check is data is present or not on cloudnary
+
+   2. now create user object -> create entry in db -> if user crated it will return all value passed by the user like (email, pasward, name and all) 
+   but in response to user remove password and freshtoken field from the response
+   -> check usr is creted or not -> if yes return response YES
+      
+
+ */
+
+
+
+
+
+
+
 export default asyncHandler;
 
 
