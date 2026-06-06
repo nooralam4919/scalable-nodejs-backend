@@ -4,14 +4,15 @@
 
 import dotenv from "dotenv";
 import connectionDB from "./db/index.js";
-import express from "express"
+import {app} from './app.js'
+dotenv.config({
+    path:'./env'
+})
 
 // dotenv.config({path: "./.env"}); // this line is used to load environment variables from the .env file into process.env, allowing you to access them in your application.
 
 //(// (***********dotenv.config({path: "./.env"});(***********) this cann't be used in unless change in the scripts in jason file to "dev": "nodemon -r dotenv/config --experimental-json-modules src/index.js" because it will load the environment variables before running the application, and it also enables support for JSON modules in Node.js.
 // (-r dotenv/config --experimental-json-modules) is used to load environment variables from the .env file before running the application, and it also enables support for JSON modules in Node.js.)
-
-const app = express();
 
 connectionDB()
 .then(() =>{

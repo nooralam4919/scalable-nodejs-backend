@@ -3,12 +3,18 @@
  import cookieParser from "cookie-parser";
 
  const app = express();
+
+//  app.use() tells Express:
+// "Run this middleware for every request that comes to the server."
+
  app.use(cors({
     origin:process.env.CORS_ORIGIN ,
     credentials: true
  }))
 
- app.get(process.env.PORT, (req, res) =>{
+
+
+ app.get(process.env.PORT, (req, res) =>{  // In Express.js, app.get() creates a route handler for HTTP GET requests.
     console.log("Hello, World!")
  })
 
@@ -22,6 +28,22 @@
 
 
  // (middleware) is a entity present in frontend and backend for example checking the user is authenticated or not before allowing access to certain routes, logging requests, handling errors, and more. It acts as a bridge between the incoming request and the final route handler, allowing you to perform various operations on the request and response objects before they reach their intended destination.
+
+
+ // routes import 
+
+ import userRouter from './routes/user.routes.js'
+
+ // route declaration
+
+//  app.get('/') // without (router file)
+
+// app.use('/user', userRouter)
+app.use('/api/v1/users', userRouter)
+
+// it is like 
+// http://localhost:8000/user/register (by userRouter)
+// http://localhost:8000/api/vi/register (by userRouter) -> using API router
 
 
  export { app }
